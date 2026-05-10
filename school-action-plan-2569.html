@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>แผนปฏิบัติการ โรงเรียนโนนสะอาดพิทยา ปีการศึกษา 2569</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&family=Noto+Serif+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:   #0d2b55;
+    --navy2:  #1a3f78;
+    --gold:   #c9a84c;
+    --gold2:  #e8c76a;
+    --cream:  #fdf8ef;
+    --white:  #ffffff;
+    --gray1:  #f4f6fb;
+    --gray2:  #e2e8f0;
+    --gray3:  #94a3b8;
+    --text:   #1e293b;
+    --green:  #16a34a;
+    --amber:  #d97706;
+    --red:    #dc2626;
+    --blue:   #2563eb;
+
+    --dept1:  #1a3f78;
+    --dept2:  #7c3aed;
+    --dept3:  #0f766e;
+    --dept4:  #b45309;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Sarabun', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ─── HEADER ─────────────────────────────────── */
+  .site-header {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy2) 60%, #244b8a 100%);
+    color: white;
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .site-header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 28px 32px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    position: relative;
+  }
+  .school-emblem {
+    width: 80px; height: 80px;
+    background: linear-gradient(135deg, var(--gold), var(--gold2));
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2.2rem;
+    flex-shrink: 0;
+    box-shadow: 0 4px 20px rgba(201,168,76,.4);
+  }
+  .header-text h1 {
+    font-family: 'Noto Serif Thai', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: .5px;
+    line-height: 1.3;
+  }
+  .header-text .subtitle {
+    font-size: 1rem;
+    color: var(--gold2);
+    margin-top: 4px;
+    font-weight: 500;
+  }
+  .header-stats {
+    margin-left: auto;
+    display: flex;
+    gap: 20px;
+  }
+  .stat-box {
+    text-align: center;
+    background: rgba(255,255,255,.1);
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 12px;
+    padding: 12px 20px;
+    backdrop-filter: blur(4px);
+  }
+  .stat-box .val { font-size: 1.6rem; font-weight: 700; color: var(--gold2); }
+  .stat-box .lbl { font-size: .75rem; color: rgba(255,255,255,.7); margin-top: 2px; }
+
+  /* ─── MAIN LAYOUT ─────────────────────────────── */
+  .main-wrap {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 28px 32px 60px;
+  }
+
+  /* ─── DEPT TABS ───────────────────────────────── */
+  .dept-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+  .dept-tab {
+    background: white;
+    border: 2px solid var(--gray2);
+    border-radius: 14px;
+    padding: 16px 12px;
+    cursor: pointer;
+    text-align: center;
+    transition: all .25s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .dept-tab::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 4px;
+    border-radius: 0 0 12px 12px;
+    transition: all .25s;
+  }
+  .dept-tab[data-dept="0"]::after { background: var(--dept1); }
+  .dept-tab[data-dept="1"]::after { background: var(--dept2); }
+  .dept-tab[data-dept="2"]::after { background: var(--dept3); }
+  .dept-tab[data-dept="3"]::after { background: var(--dept4); }
+
+  .dept-tab.active { border-color: transparent; box-shadow: 0 4px 18px rgba(0,0,0,.12); }
+  .dept-tab[data-dept="0"].active { background: linear-gradient(135deg, #e8f0fe, #dbeafe); border-color: var(--dept1); }
+  .dept-tab[data-dept="1"].active { background: linear-gradient(135deg, #f5f3ff, #ede9fe); border-color: var(--dept2); }
+  .dept-tab[data-dept="2"].active { background: linear-gradient(135deg, #f0fdfa, #ccfbf1); border-color: var(--dept3); }
+  .dept-tab[data-dept="3"].active { background: linear-gradient(135deg, #fffbeb, #fef3c7); border-color: var(--dept4); }
+
+  .dept-tab:hover:not(.active) { border-color: var(--gray3); transform: translateY(-2px); }
+  .dept-icon { font-size: 1.8rem; margin-bottom: 6px; }
+  .dept-name { font-size: .95rem; font-weight: 700; color: var(--text); }
+  .dept-count { font-size: .78rem; color: var(--gray3); margin-top: 4px; }
+
+  /* ─── DEPT PANEL ──────────────────────────────── */
+  .dept-panel { display: none; animation: fadeIn .3s ease; }
+  .dept-panel.active { display: block; }
+  @keyframes fadeIn { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:none} }
+
+  .panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    padding: 18px 22px;
+    background: white;
+    border-radius: 14px;
+    border-left: 5px solid var(--dept1);
+    box-shadow: 0 2px 10px rgba(0,0,0,.06);
+  }
+  .panel-header[data-dept="0"] { border-left-color: var(--dept1); }
+  .panel-header[data-dept="1"] { border-left-color: var(--dept2); }
+  .panel-header[data-dept="2"] { border-left-color: var(--dept3); }
+  .panel-header[data-dept="3"] { border-left-color: var(--dept4); }
+
+  .panel-title { font-family: 'Noto Serif Thai', serif; font-size: 1.25rem; font-weight: 700; }
+  .panel-meta { font-size: .85rem; color: var(--gray3); margin-top: 3px; }
+
+  /* ─── BTN ─────────────────────────────────────── */
+  .btn {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 9px 18px; border-radius: 9px; border: none;
+    font-family: 'Sarabun', sans-serif; font-size: .9rem; font-weight: 600;
+    cursor: pointer; transition: all .2s;
+  }
+  .btn-primary { background: var(--navy); color: white; }
+  .btn-primary:hover { background: var(--navy2); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(13,43,85,.3); }
+  .btn-gold { background: linear-gradient(135deg, var(--gold), var(--gold2)); color: var(--navy); }
+  .btn-gold:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(201,168,76,.4); }
+  .btn-outline { background: white; border: 1.5px solid var(--gray2); color: var(--text); }
+  .btn-outline:hover { border-color: var(--navy); color: var(--navy); }
+  .btn-danger { background: #fee2e2; color: var(--red); border: 1.5px solid #fecaca; }
+  .btn-danger:hover { background: var(--red); color: white; }
+  .btn-sm { padding: 5px 12px; font-size: .8rem; border-radius: 7px; }
+  .btn-icon { width: 32px; height: 32px; padding: 0; display: inline-flex; align-items: center; justify-content: center; border-radius: 8px; border: none; cursor: pointer; font-size: 1rem; transition: all .2s; }
+  .btn-icon-del { background: #fee2e2; color: var(--red); }
+  .btn-icon-del:hover { background: var(--red); color: white; }
+  .btn-icon-edit { background: #e0e7ff; color: var(--blue); }
+  .btn-icon-edit:hover { background: var(--blue); color: white; }
+
+  /* ─── STRATEGY CARD ───────────────────────────── */
+  .strategy-card {
+    background: white;
+    border-radius: 16px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.07);
+    overflow: hidden;
+    border: 1px solid var(--gray2);
+    transition: box-shadow .2s;
+  }
+  .strategy-card:hover { box-shadow: 0 6px 24px rgba(0,0,0,.11); }
+
+  .strategy-head {
+    display: flex; align-items: center; gap: 14px;
+    padding: 16px 20px;
+    background: var(--gray1);
+    border-bottom: 1px solid var(--gray2);
+    cursor: pointer;
+    user-select: none;
+  }
+  .strategy-num {
+    width: 36px; height: 36px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: .85rem; flex-shrink: 0;
+    color: white;
+  }
+  .dept-0 .strategy-num { background: var(--dept1); }
+  .dept-1 .strategy-num { background: var(--dept2); }
+  .dept-2 .strategy-num { background: var(--dept3); }
+  .dept-3 .strategy-num { background: var(--dept4); }
+
+  .strategy-title { font-weight: 700; font-size: 1rem; flex: 1; }
+  .strategy-badge {
+    font-size: .75rem; padding: 3px 10px; border-radius: 20px;
+    background: white; border: 1px solid var(--gray2);
+    color: var(--gray3); white-space: nowrap;
+  }
+  .strategy-actions { display: flex; gap: 6px; }
+  .collapse-arrow {
+    font-size: .75rem; color: var(--gray3); transition: transform .25s;
+    margin-left: 4px;
+  }
+  .strategy-card.collapsed .collapse-arrow { transform: rotate(-90deg); }
+
+  .strategy-body { padding: 16px 20px; }
+  .strategy-card.collapsed .strategy-body { display: none; }
+
+  /* ─── PROJECT TABLE ────────────────────────────── */
+  .proj-toolbar {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  .proj-toolbar-title { font-size: .85rem; font-weight: 700; color: var(--gray3); text-transform: uppercase; letter-spacing: .5px; }
+
+  .proj-table { width: 100%; border-collapse: collapse; }
+  .proj-table th {
+    background: var(--navy);
+    color: white;
+    font-size: .78rem;
+    font-weight: 600;
+    padding: 9px 12px;
+    text-align: left;
+  }
+  .proj-table th:first-child { border-radius: 8px 0 0 0; }
+  .proj-table th:last-child { border-radius: 0 8px 0 0; }
+  .proj-table td { padding: 10px 12px; font-size: .88rem; border-bottom: 1px solid var(--gray2); vertical-align: middle; }
+  .proj-table tr:last-child td { border-bottom: none; }
+  .proj-table tr:nth-child(even) td { background: var(--gray1); }
+  .proj-table tr:hover td { background: #e8f0fe; }
+
+  .status-badge {
+    display: inline-block; padding: 3px 10px; border-radius: 20px;
+    font-size: .75rem; font-weight: 600; white-space: nowrap;
+  }
+  .status-plan   { background: #e0e7ff; color: #3730a3; }
+  .status-active { background: #dcfce7; color: #166534; }
+  .status-done   { background: #d1fae5; color: #065f46; border: 1px solid #a7f3d0; }
+  .status-cancel { background: #fee2e2; color: #991b1b; }
+
+  .empty-proj {
+    text-align: center; padding: 32px 16px;
+    color: var(--gray3); font-size: .9rem;
+  }
+  .empty-proj .empty-icon { font-size: 2.5rem; margin-bottom: 8px; }
+
+  /* ─── ADD STRATEGY ROW ────────────────────────── */
+  .add-strategy-row {
+    display: flex; align-items: center; justify-content: center;
+    padding: 20px;
+    border: 2px dashed var(--gray2);
+    border-radius: 14px;
+    cursor: pointer;
+    color: var(--gray3);
+    font-weight: 600;
+    transition: all .2s;
+    gap: 10px;
+  }
+  .add-strategy-row:hover { border-color: var(--navy); color: var(--navy); background: #f8fafc; }
+
+  /* ─── MODAL ───────────────────────────────────── */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,.5); z-index: 1000;
+    align-items: center; justify-content: center;
+    backdrop-filter: blur(4px);
+  }
+  .modal-overlay.open { display: flex; }
+  .modal-box {
+    background: white; border-radius: 20px;
+    width: min(540px, 95vw); max-height: 90vh; overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(0,0,0,.25);
+    animation: modalIn .25s ease;
+  }
+  @keyframes modalIn { from{opacity:0;transform:scale(.94)} to{opacity:1;transform:none} }
+  .modal-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 24px 16px;
+    border-bottom: 1px solid var(--gray2);
+  }
+  .modal-title { font-family: 'Noto Serif Thai', serif; font-size: 1.15rem; font-weight: 700; }
+  .modal-close { font-size: 1.4rem; cursor: pointer; color: var(--gray3); line-height: 1; border: none; background: none; transition: color .2s; }
+  .modal-close:hover { color: var(--red); }
+  .modal-body { padding: 20px 24px; }
+  .modal-footer { padding: 14px 24px 20px; display: flex; justify-content: flex-end; gap: 10px; border-top: 1px solid var(--gray2); }
+
+  .form-group { margin-bottom: 16px; }
+  .form-label { display: block; font-size: .88rem; font-weight: 600; margin-bottom: 6px; color: var(--text); }
+  .form-input, .form-select, .form-textarea {
+    width: 100%; padding: 9px 13px;
+    border: 1.5px solid var(--gray2); border-radius: 9px;
+    font-family: 'Sarabun', sans-serif; font-size: .92rem;
+    color: var(--text); outline: none;
+    transition: border-color .2s;
+  }
+  .form-input:focus, .form-select:focus, .form-textarea:focus { border-color: var(--navy); }
+  .form-textarea { resize: vertical; min-height: 80px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+  /* ─── SUMMARY BAR ─────────────────────────────── */
+  .summary-bar {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 14px; margin-bottom: 24px;
+  }
+  .sum-card {
+    background: white; border-radius: 12px; padding: 14px 18px;
+    border: 1px solid var(--gray2); text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,.05);
+  }
+  .sum-val { font-size: 1.8rem; font-weight: 800; color: var(--navy); }
+  .sum-lbl { font-size: .8rem; color: var(--gray3); margin-top: 4px; }
+
+  /* ─── PROGRESS BAR ────────────────────────────── */
+  .progress-wrap { margin-top: 8px; }
+  .progress-bar-bg { background: var(--gray2); border-radius: 20px; height: 6px; overflow: hidden; }
+  .progress-bar-fill { height: 100%; border-radius: 20px; transition: width .4s ease; }
+  .progress-lbl { font-size: .75rem; color: var(--gray3); margin-top: 4px; text-align: right; }
+
+  /* ─── BUDGET ──────────────────────────────────── */
+  .budget-col { font-size: .82rem; color: var(--gray3); }
+  .budget-val { font-weight: 600; color: var(--text); font-size: .88rem; }
+
+  @media (max-width: 768px) {
+    .header-inner { flex-wrap: wrap; }
+    .header-stats { margin-left: 0; }
+    .dept-tabs { grid-template-columns: repeat(2, 1fr); }
+    .summary-bar { grid-template-columns: repeat(2, 1fr); }
+    .form-row { grid-template-columns: 1fr; }
+    .main-wrap { padding: 20px 16px 40px; }
+    .proj-table { font-size: .8rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══ HEADER ═══════════════════════════════════════════ -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="school-emblem">🏫</div>
+    <div class="header-text">
+      <h1>โรงเรียนโนนสะอาดพิทยา</h1>
+      <div class="subtitle">ระบบติดตามแผนปฏิบัติการ ประจำปีการศึกษา 2569</div>
+    </div>
+    <div class="header-stats">
+      <div class="stat-box">
+        <div class="val" id="hdr-strategies">0</div>
+        <div class="lbl">กลยุทธ์ทั้งหมด</div>
+      </div>
+      <div class="stat-box">
+        <div class="val" id="hdr-projects">0</div>
+        <div class="lbl">โครงการทั้งหมด</div>
+      </div>
+      <div class="stat-box">
+        <div class="val" id="hdr-done">0%</div>
+        <div class="lbl">ความสำเร็จ</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ═══ MAIN ══════════════════════════════════════════════ -->
+<main class="main-wrap">
+
+  <!-- Summary -->
+  <div class="summary-bar">
+    <div class="sum-card">
+      <div class="sum-val" id="sum-plan">0</div>
+      <div class="sum-lbl">📋 วางแผน</div>
+    </div>
+    <div class="sum-card">
+      <div class="sum-val" style="color:var(--amber)" id="sum-active">0</div>
+      <div class="sum-lbl">⚙️ ดำเนินการ</div>
+    </div>
+    <div class="sum-card">
+      <div class="sum-val" style="color:var(--green)" id="sum-done">0</div>
+      <div class="sum-lbl">✅ เสร็จสิ้น</div>
+    </div>
+    <div class="sum-card">
+      <div class="sum-val" style="color:var(--red)" id="sum-cancel">0</div>
+      <div class="sum-lbl">❌ ยกเลิก</div>
+    </div>
+  </div>
+
+  <!-- Dept Tabs -->
+  <div class="dept-tabs" id="dept-tabs"></div>
+
+  <!-- Dept Panels -->
+  <div id="dept-panels"></div>
+
+</main>
+
+<!-- ═══ MODAL: STRATEGY ══════════════════════════════════ -->
+<div class="modal-overlay" id="modal-strategy">
+  <div class="modal-box">
+    <div class="modal-header">
+      <span class="modal-title" id="modal-strategy-title">เพิ่มกลยุทธ์</span>
+      <button class="modal-close" onclick="closeModal('modal-strategy')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label class="form-label">ชื่อกลยุทธ์ <span style="color:red">*</span></label>
+        <input type="text" class="form-input" id="strategy-name" placeholder="ระบุชื่อกลยุทธ์...">
+      </div>
+      <div class="form-group">
+        <label class="form-label">รายละเอียด</label>
+        <textarea class="form-textarea" id="strategy-desc" placeholder="คำอธิบายกลยุทธ์..."></textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('modal-strategy')">ยกเลิก</button>
+      <button class="btn btn-primary" onclick="saveStrategy()">💾 บันทึก</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ MODAL: PROJECT ═══════════════════════════════════ -->
+<div class="modal-overlay" id="modal-project">
+  <div class="modal-box">
+    <div class="modal-header">
+      <span class="modal-title" id="modal-project-title">เพิ่มโครงการ</span>
+      <button class="modal-close" onclick="closeModal('modal-project')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label class="form-label">ชื่อโครงการ <span style="color:red">*</span></label>
+        <input type="text" class="form-input" id="proj-name" placeholder="ระบุชื่อโครงการ...">
+      </div>
+      <div class="form-group">
+        <label class="form-label">วัตถุประสงค์</label>
+        <textarea class="form-textarea" id="proj-obj" placeholder="วัตถุประสงค์ของโครงการ..." style="min-height:60px"></textarea>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">งบประมาณ (บาท)</label>
+          <input type="number" class="form-input" id="proj-budget" placeholder="0" min="0">
+        </div>
+        <div class="form-group">
+          <label class="form-label">ผู้รับผิดชอบ</label>
+          <input type="text" class="form-input" id="proj-owner" placeholder="ชื่อ-สกุล...">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">วันเริ่มต้น</label>
+          <input type="date" class="form-input" id="proj-start">
+        </div>
+        <div class="form-group">
+          <label class="form-label">วันสิ้นสุด</label>
+          <input type="date" class="form-input" id="proj-end">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">สถานะ</label>
+        <select class="form-select" id="proj-status">
+          <option value="plan">📋 วางแผน</option>
+          <option value="active">⚙️ ดำเนินการ</option>
+          <option value="done">✅ เสร็จสิ้น</option>
+          <option value="cancel">❌ ยกเลิก</option>
+        </select>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('modal-project')">ยกเลิก</button>
+      <button class="btn btn-primary" onclick="saveProject()">💾 บันทึก</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ MODAL: CONFIRM DELETE ════════════════════════════ -->
+<div class="modal-overlay" id="modal-confirm">
+  <div class="modal-box" style="width:min(420px,95vw)">
+    <div class="modal-header">
+      <span class="modal-title">⚠️ ยืนยันการลบ</span>
+      <button class="modal-close" onclick="closeModal('modal-confirm')">✕</button>
+    </div>
+    <div class="modal-body">
+      <p id="confirm-msg" style="font-size:1rem;line-height:1.7"></p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('modal-confirm')">ยกเลิก</button>
+      <button class="btn btn-danger" id="confirm-ok-btn">🗑️ ลบ</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ══════════════════════════════════════════════════
+   DATA MODEL
+══════════════════════════════════════════════════ */
+const DEPTS = [
+  { id: 0, name: 'ฝ่ายวิชาการ',    icon: '📚', color: 'var(--dept1)', cls: 'dept-0' },
+  { id: 1, name: 'ฝ่ายงบประมาณ',   icon: '💰', color: 'var(--dept2)', cls: 'dept-1' },
+  { id: 2, name: 'ฝ่ายบุคคล',       icon: '👥', color: 'var(--dept3)', cls: 'dept-2' },
+  { id: 3, name: 'ฝ่ายทั่วไป',      icon: '🏢', color: 'var(--dept4)', cls: 'dept-3' },
+];
+
+let data = JSON.parse(localStorage.getItem('nsp_plan_2569') || 'null') || {
+  strategies: [
+    // ฝ่ายวิชาการ
+    { id: 1, dept: 0, name: 'พัฒนาคุณภาพการเรียนการสอน', desc: 'ยกระดับผลสัมฤทธิ์ทางการเรียนและส่งเสริมทักษะในศตวรรษที่ 21', projects: [
+      { id: 101, name: 'โครงการยกระดับผลสัมฤทธิ์ O-NET', obj: 'พัฒนาคะแนนสอบ O-NET ทุกกลุ่มสาระ', budget: 50000, owner: 'นางสาวมาลี สุขใจ', start: '2569-05-01', end: '2569-09-30', status: 'plan' },
+      { id: 102, name: 'โครงการส่งเสริมการอ่านออกเขียนได้', obj: 'แก้ปัญหาการอ่านไม่ออกเขียนไม่ได้', budget: 30000, owner: 'นางประไพ รักเรียน', start: '2569-05-01', end: '2569-03-31', status: 'active' },
+    ]},
+    { id: 2, dept: 0, name: 'ส่งเสริมการจัดการเรียนรู้เชิงรุก (Active Learning)', desc: '', projects: [
+      { id: 103, name: 'โครงการอบรม PLC ครู', obj: 'พัฒนาชุมชนการเรียนรู้วิชาชีพ', budget: 25000, owner: 'นายวิชัย พัฒนา', start: '2569-06-01', end: '2569-08-31', status: 'plan' },
+    ]},
+    // ฝ่ายงบประมาณ
+    { id: 3, dept: 1, name: 'บริหารงบประมาณอย่างมีประสิทธิภาพ', desc: 'จัดสรรและใช้งบประมาณอย่างโปร่งใสตามเป้าหมาย', projects: [
+      { id: 201, name: 'โครงการตรวจสอบการใช้จ่ายงบประมาณ', obj: 'ตรวจสอบและติดตามการใช้งบประมาณรายไตรมาส', budget: 5000, owner: 'นางสาวปราณี จัดการ', start: '2569-05-01', end: '2570-03-31', status: 'active' },
+    ]},
+    // ฝ่ายบุคคล
+    { id: 4, dept: 2, name: 'พัฒนาครูและบุคลากรทางการศึกษา', desc: '', projects: [
+      { id: 301, name: 'โครงการอบรมเทคโนโลยีเพื่อการศึกษา', obj: 'พัฒนาทักษะดิจิทัลของครู', budget: 40000, owner: 'นายสมศักดิ์ ก้าวไกล', start: '2569-07-01', end: '2569-08-31', status: 'plan' },
+      { id: 302, name: 'โครงการประเมินผลการปฏิบัติงาน', obj: 'ประเมิน ว.PA ครูทุกคน', budget: 0, owner: 'นางสุภาพ บริหาร', start: '2569-09-01', end: '2569-10-31', status: 'plan' },
+    ]},
+    // ฝ่ายทั่วไป
+    { id: 5, dept: 3, name: 'บริหารจัดการสถานศึกษาและสภาพแวดล้อม', desc: '', projects: [
+      { id: 401, name: 'โครงการปรับปรุงภูมิทัศน์โรงเรียน', obj: 'สร้างบรรยากาศที่ดีต่อการเรียนรู้', budget: 80000, owner: 'นายสมหมาย ดูแล', start: '2569-10-01', end: '2569-12-31', status: 'plan' },
+      { id: 402, name: 'โครงการจัดระบบสาธารณูปโภค', obj: 'ปรับปรุงห้องน้ำและระบบน้ำประปา', budget: 120000, owner: 'นายบุญมี ซ่อมบำรุง', start: '2569-05-01', end: '2569-07-31', status: 'done' },
+    ]},
+  ],
+  nextStratId: 6,
+  nextProjId:  500,
+};
+
+let activeDept   = 0;
+let editingStrat = null;  // { id, dept } or null
+let editingProj  = null;  // { stratId } or null for add; projId for edit
+let pendingDeleteFn = null;
+
+/* ══════════════════════════════════════════════════
+   SAVE
+══════════════════════════════════════════════════ */
+function save() {
+  localStorage.setItem('nsp_plan_2569', JSON.stringify(data));
+}
+
+/* ══════════════════════════════════════════════════
+   RENDER
+══════════════════════════════════════════════════ */
+function render() {
+  renderTabs();
+  renderPanels();
+  updateSummary();
+  save();
+}
+
+function renderTabs() {
+  const el = document.getElementById('dept-tabs');
+  el.innerHTML = DEPTS.map(d => {
+    const strats = data.strategies.filter(s => s.dept === d.id);
+    const projs  = strats.flatMap(s => s.projects);
+    return `<div class="dept-tab${activeDept === d.id ? ' active' : ''}" data-dept="${d.id}" onclick="switchDept(${d.id})">
+      <div class="dept-icon">${d.icon}</div>
+      <div class="dept-name">${d.name}</div>
+      <div class="dept-count">${strats.length} กลยุทธ์ · ${projs.length} โครงการ</div>
+    </div>`;
+  }).join('');
+}
+
+function renderPanels() {
+  const el = document.getElementById('dept-panels');
+  el.innerHTML = DEPTS.map(d => {
+    const strats = data.strategies.filter(s => s.dept === d.id);
+    const projs  = strats.flatMap(s => s.projects);
+    const done   = projs.filter(p => p.status === 'done').length;
+    const pct    = projs.length ? Math.round(done / projs.length * 100) : 0;
+    return `
+    <div class="dept-panel ${activeDept === d.id ? 'active' : ''}" id="panel-${d.id}">
+      <div class="panel-header" data-dept="${d.id}">
+        <div>
+          <div class="panel-title">${d.icon} ${d.name}</div>
+          <div class="panel-meta">${strats.length} กลยุทธ์ · ${projs.length} โครงการ · เสร็จสิ้น ${done} โครงการ</div>
+          <div class="progress-wrap" style="width:300px;max-width:100%">
+            <div class="progress-bar-bg" style="margin-top:8px">
+              <div class="progress-bar-fill" style="width:${pct}%;background:${d.color}"></div>
+            </div>
+            <div class="progress-lbl">${pct}% สำเร็จ</div>
+          </div>
+        </div>
+        <button class="btn btn-gold" onclick="openAddStrategy(${d.id})">
+          ＋ เพิ่มกลยุทธ์
+        </button>
+      </div>
+      <div class="${d.cls}">
+        ${strats.map((s, idx) => renderStrategy(s, idx + 1)).join('')}
+        ${strats.length === 0 ? `<div class="add-strategy-row" onclick="openAddStrategy(${d.id})">
+          <span style="font-size:1.5rem">＋</span> คลิกเพื่อเพิ่มกลยุทธ์แรก
+        </div>` : ''}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderStrategy(s, num) {
+  const projCount = s.projects.length;
+  const done      = s.projects.filter(p => p.status === 'done').length;
+  return `
+  <div class="strategy-card" id="strat-${s.id}">
+    <div class="strategy-head" onclick="toggleCollapse(${s.id})">
+      <div class="strategy-num">${num}</div>
+      <div class="strategy-title">${s.name}</div>
+      <span class="strategy-badge">${projCount} โครงการ · ${done} เสร็จ</span>
+      <div class="strategy-actions" onclick="event.stopPropagation()">
+        <button class="btn-icon btn-icon-edit" title="แก้ไข" onclick="openEditStrategy(${s.id})">✏️</button>
+        <button class="btn-icon btn-icon-del" title="ลบ" onclick="confirmDeleteStrategy(${s.id})">🗑️</button>
+      </div>
+      <span class="collapse-arrow">▼</span>
+    </div>
+    <div class="strategy-body">
+      ${s.desc ? `<p style="font-size:.88rem;color:var(--gray3);margin-bottom:14px">${s.desc}</p>` : ''}
+      <div class="proj-toolbar">
+        <span class="proj-toolbar-title">รายการโครงการ</span>
+        <button class="btn btn-primary btn-sm" onclick="openAddProject(${s.id})">＋ เพิ่มโครงการ</button>
+      </div>
+      ${renderProjTable(s)}
+    </div>
+  </div>`;
+}
+
+function renderProjTable(s) {
+  if (!s.projects.length) return `
+    <div class="empty-proj">
+      <div class="empty-icon">📂</div>
+      ยังไม่มีโครงการในกลยุทธ์นี้
+    </div>`;
+
+  const rows = s.projects.map((p, i) => {
+    const budget = p.budget ? Number(p.budget).toLocaleString('th-TH') + ' บ.' : '-';
+    const period = (p.start && p.end) ? fmtDate(p.start) + ' – ' + fmtDate(p.end) : '-';
+    const statusMap = {plan:'📋 วางแผน',active:'⚙️ ดำเนินการ',done:'✅ เสร็จสิ้น',cancel:'❌ ยกเลิก'};
+    const statusCls = {plan:'status-plan',active:'status-active',done:'status-done',cancel:'status-cancel'};
+    return `<tr>
+      <td style="width:32px;text-align:center;color:var(--gray3);font-size:.8rem">${i+1}</td>
+      <td style="font-weight:600">${p.name}</td>
+      <td>${p.owner || '-'}</td>
+      <td><span class="budget-val">${budget}</span></td>
+      <td style="font-size:.8rem;white-space:nowrap">${period}</td>
+      <td><span class="status-badge ${statusCls[p.status]}">${statusMap[p.status]}</span></td>
+      <td style="white-space:nowrap">
+        <button class="btn-icon btn-icon-edit" title="แก้ไข" onclick="openEditProject(${s.id},${p.id})">✏️</button>
+        <button class="btn-icon btn-icon-del" title="ลบ" onclick="confirmDeleteProject(${s.id},${p.id})">🗑️</button>
+      </td>
+    </tr>`;
+  }).join('');
+
+  return `<table class="proj-table">
+    <thead><tr>
+      <th>#</th><th>ชื่อโครงการ</th><th>ผู้รับผิดชอบ</th>
+      <th>งบประมาณ</th><th>ระยะเวลา</th><th>สถานะ</th><th>จัดการ</th>
+    </tr></thead>
+    <tbody>${rows}</tbody>
+  </table>`;
+}
+
+function fmtDate(d) {
+  if (!d) return '';
+  const [y, m, day] = d.split('-');
+  const months = ['','ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+  return `${parseInt(day)} ${months[parseInt(m)]} ${parseInt(y)+543}`;
+}
+
+function updateSummary() {
+  const all = data.strategies.flatMap(s => s.projects);
+  const cnt = (st) => all.filter(p => p.status === st).length;
+  document.getElementById('sum-plan').textContent   = cnt('plan');
+  document.getElementById('sum-active').textContent = cnt('active');
+  document.getElementById('sum-done').textContent   = cnt('done');
+  document.getElementById('sum-cancel').textContent = cnt('cancel');
+  document.getElementById('hdr-strategies').textContent = data.strategies.length;
+  document.getElementById('hdr-projects').textContent   = all.length;
+  const pct = all.length ? Math.round(cnt('done') / all.length * 100) : 0;
+  document.getElementById('hdr-done').textContent = pct + '%';
+}
+
+/* ══════════════════════════════════════════════════
+   NAVIGATION
+══════════════════════════════════════════════════ */
+function switchDept(id) {
+  activeDept = id;
+  render();
+}
+
+function toggleCollapse(stratId) {
+  const el = document.getElementById('strat-' + stratId);
+  el.classList.toggle('collapsed');
+}
+
+/* ══════════════════════════════════════════════════
+   MODAL HELPERS
+══════════════════════════════════════════════════ */
+function openModal(id)  { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+document.querySelectorAll('.modal-overlay').forEach(o => {
+  o.addEventListener('click', e => { if (e.target === o) o.classList.remove('open'); });
+});
+
+/* ══════════════════════════════════════════════════
+   STRATEGY CRUD
+══════════════════════════════════════════════════ */
+function openAddStrategy(deptId) {
+  editingStrat = { id: null, dept: deptId };
+  document.getElementById('modal-strategy-title').textContent = 'เพิ่มกลยุทธ์';
+  document.getElementById('strategy-name').value = '';
+  document.getElementById('strategy-desc').value = '';
+  openModal('modal-strategy');
+  setTimeout(() => document.getElementById('strategy-name').focus(), 100);
+}
+
+function openEditStrategy(stratId) {
+  const s = data.strategies.find(x => x.id === stratId);
+  editingStrat = { id: stratId, dept: s.dept };
+  document.getElementById('modal-strategy-title').textContent = 'แก้ไขกลยุทธ์';
+  document.getElementById('strategy-name').value = s.name;
+  document.getElementById('strategy-desc').value = s.desc || '';
+  openModal('modal-strategy');
+}
+
+function saveStrategy() {
+  const name = document.getElementById('strategy-name').value.trim();
+  if (!name) { alert('กรุณาระบุชื่อกลยุทธ์'); return; }
+  const desc = document.getElementById('strategy-desc').value.trim();
+
+  if (editingStrat.id === null) {
+    data.strategies.push({ id: data.nextStratId++, dept: editingStrat.dept, name, desc, projects: [] });
+  } else {
+    const s = data.strategies.find(x => x.id === editingStrat.id);
+    s.name = name; s.desc = desc;
+  }
+  closeModal('modal-strategy');
+  render();
+}
+
+function confirmDeleteStrategy(stratId) {
+  const s = data.strategies.find(x => x.id === stratId);
+  document.getElementById('confirm-msg').innerHTML =
+    `คุณต้องการลบกลยุทธ์ <strong>"${s.name}"</strong> และโครงการทั้งหมด <strong>${s.projects.length} โครงการ</strong> ใช่หรือไม่?`;
+  pendingDeleteFn = () => {
+    data.strategies = data.strategies.filter(x => x.id !== stratId);
+    closeModal('modal-confirm');
+    render();
+  };
+  document.getElementById('confirm-ok-btn').onclick = pendingDeleteFn;
+  openModal('modal-confirm');
+}
+
+/* ══════════════════════════════════════════════════
+   PROJECT CRUD
+══════════════════════════════════════════════════ */
+function openAddProject(stratId) {
+  editingProj = { stratId, projId: null };
+  document.getElementById('modal-project-title').textContent = 'เพิ่มโครงการ';
+  ['proj-name','proj-obj','proj-budget','proj-owner','proj-start','proj-end'].forEach(id => {
+    document.getElementById(id).value = '';
+  });
+  document.getElementById('proj-status').value = 'plan';
+  openModal('modal-project');
+  setTimeout(() => document.getElementById('proj-name').focus(), 100);
+}
+
+function openEditProject(stratId, projId) {
+  editingProj = { stratId, projId };
+  const s = data.strategies.find(x => x.id === stratId);
+  const p = s.projects.find(x => x.id === projId);
+  document.getElementById('modal-project-title').textContent = 'แก้ไขโครงการ';
+  document.getElementById('proj-name').value   = p.name;
+  document.getElementById('proj-obj').value    = p.obj || '';
+  document.getElementById('proj-budget').value = p.budget || '';
+  document.getElementById('proj-owner').value  = p.owner || '';
+  document.getElementById('proj-start').value  = p.start || '';
+  document.getElementById('proj-end').value    = p.end || '';
+  document.getElementById('proj-status').value = p.status;
+  openModal('modal-project');
+}
+
+function saveProject() {
+  const name = document.getElementById('proj-name').value.trim();
+  if (!name) { alert('กรุณาระบุชื่อโครงการ'); return; }
+
+  const p = {
+    name,
+    obj:    document.getElementById('proj-obj').value.trim(),
+    budget: parseFloat(document.getElementById('proj-budget').value) || 0,
+    owner:  document.getElementById('proj-owner').value.trim(),
+    start:  document.getElementById('proj-start').value,
+    end:    document.getElementById('proj-end').value,
+    status: document.getElementById('proj-status').value,
+  };
+
+  const s = data.strategies.find(x => x.id === editingProj.stratId);
+  if (editingProj.projId === null) {
+    p.id = data.nextProjId++;
+    s.projects.push(p);
+  } else {
+    const idx = s.projects.findIndex(x => x.id === editingProj.projId);
+    s.projects[idx] = { ...s.projects[idx], ...p };
+  }
+  closeModal('modal-project');
+  render();
+}
+
+function confirmDeleteProject(stratId, projId) {
+  const s = data.strategies.find(x => x.id === stratId);
+  const p = s.projects.find(x => x.id === projId);
+  document.getElementById('confirm-msg').innerHTML =
+    `คุณต้องการลบโครงการ <strong>"${p.name}"</strong> ใช่หรือไม่?`;
+  pendingDeleteFn = () => {
+    s.projects = s.projects.filter(x => x.id !== projId);
+    closeModal('modal-confirm');
+    render();
+  };
+  document.getElementById('confirm-ok-btn').onclick = pendingDeleteFn;
+  openModal('modal-confirm');
+}
+
+/* ══════════════════════════════════════════════════
+   KEYBOARD
+══════════════════════════════════════════════════ */
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    ['modal-strategy','modal-project','modal-confirm'].forEach(closeModal);
+  }
+});
+
+/* ══════════════════════════════════════════════════
+   INIT
+══════════════════════════════════════════════════ */
+render();
+</script>
+</body>
+</html>
